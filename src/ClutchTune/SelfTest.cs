@@ -124,13 +124,16 @@ public static class SelfTest
         foreach (var d in undo.Details) sb.AppendLine($"     {d}");
         fails += undo.Failed;
 
-        // 3) Vérification : tout est revenu à l'état d'origine
+        // 3) Vérification : tout est revenu à l'état d'origine. Quand plusieurs actions touchent le même élément
+        //    (ex. G4 et G18 sur la même valeur DirectX), seule la première capture est l'état d'origine réel.
         var after = BackupStore.LoadAll().First(s => s.Id == session.Id);
         int checkedCount = 0;
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var entry in after.Entries)
         {
             foreach (var rec in entry.Records.Where(r => r.Reversible))
             {
+                if (!seen.Add(Identity(rec))) continue;
                 checkedCount++;
                 bool ok;
                 try
@@ -163,6 +166,19 @@ public static class SelfTest
         File.WriteAllText(Path.Combine(outDir, "session.json"), JsonSerializer.Serialize(after, Json));
         return fails == 0 ? 0 : 1;
     }
+
+    /// <summary>Élément système touché par une action (indépendamment de la valeur visée).</summary>
+    private static string Identity(ActionRecord r) => r.Kind switch
+    {
+        "reg" or "nic" or "overlay" => $"reg|{r.Get("hive")}|{r.Get("path")}|{r.Get("name")}",
+        "svc" => $"svc|{r.Get("service")}",
+        "task" => $"task|{r.Get("task")}",
+        "plan" => "plan",
+        "tcp" => $"tcp|{r.Get("setting")}",
+        "dns" => $"dns|{r.Get("guid")}",
+        "bcd" => $"bcd|{r.Get("element")}",
+        _ => $"{r.Kind}|{string.Join("|", r.P.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}={kv.Value}"))}",
+    };
 
     // ------------------------------------------------------------------ tests unitaires embarqués
     private static int UnitChecks(StringBuilder sb)
