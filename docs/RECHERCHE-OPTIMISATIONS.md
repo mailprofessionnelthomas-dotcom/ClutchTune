@@ -1,7 +1,7 @@
 # ClutchTune : recherche des optimisations (étape 1)
 
 > Date : 2026-12-01. Cible : **n'importe quel PC sous Windows 11** (23H2 → 25H2 et plus), fixe ou portable, CPU Intel/AMD, GPU AMD/NVIDIA/Intel.
-> Le programme **analyse la machine** et ne propose que ce qui la concerne. Le PC de Thomas sert de cas test (section 14).
+> Le programme **analyse la machine** et ne propose que ce qui la concerne. Un PC réel sert de cas test (section 14).
 > « ClutchTune » est un nom provisoire.
 
 ## Légende
@@ -277,7 +277,7 @@ V1 (VBS/HVCI, grisé avec FACEIT/Vanguard) · SV7 (spouleur) · SV8 avec radio B
 
 ---
 
-## 14. Cas test : le PC de Thomas (détecté le 2026-12-01)
+## 14. Cas test : un PC réel (détecté le 2026-12-01)
 
 **Config** : Windows 11 Pro 25H2 (build 26200) · i5-9600K · ASUS TUF Z390-PLUS GAMING (Wi-Fi), BIOS 2808 de 2020 · **Radeon RX 590 (Polaris)**, pilote legacy 26.5.2 (à jour) · 2×8 Go Corsair DDR4 **3200 C16 qui tournent à 2133** (dual channel OK) · écran 1080p 75 Hz (réglé au max, OK) · NVMe Crucial P3 1 To + SSD SATA 240 Go · Ethernet Intel I219-V 1 Gbit/s · Wi-Fi + Bluetooth Intel · FACEIT AC + EAC · **Hone 1.5.6 installé**.
 
