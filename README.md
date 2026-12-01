@@ -1,4 +1,4 @@
-# ClutchTune
+# TuneOptimization
 
 **Optimiseur Windows 11 pour le gaming et la connexion, en un seul `.exe`.**
 Il analyse ton PC, ne propose que ce qui le concerne, sauvegarde tout avant de toucher à quoi que ce soit, et **annule tout en un clic**.
@@ -15,7 +15,7 @@ Il analyse ton PC, ne propose que ce qui le concerne, sauvegarde tout avant de t
 
 ## Télécharger et lancer
 
-1. Va dans **Releases** (à droite sur la page GitHub) et télécharge `ClutchTune.exe`.
+1. Va dans **Releases** (à droite sur la page GitHub) et télécharge `TuneOptimization.exe`.
 2. Double-clique dessus et accepte la demande d'administrateur : il en a besoin pour modifier Windows.
 3. Si Windows affiche « Windows a protégé votre ordinateur » (SmartScreen), clique sur **Informations complémentaires → Exécuter quand même**. Ça arrive avec tout `.exe` qui n'est pas signé par un certificat payant.
 
@@ -27,7 +27,7 @@ Aucun binaire n'est téléchargé pendant l'exécution. Les seules connexions so
 
 ## Utilisation en 4 étapes
 
-1. **Accueil** : ClutchTune détecte ton matériel et calcule un score « état actuel ». Il vérifie aussi ce qu'il ne peut pas régler à ta place (XMP/EXPO, fréquence de l'écran, câble branché sur la bonne carte, ReBAR, pilote, BIOS, prérequis anti-cheat) et explique quoi faire.
+1. **Accueil** : TuneOptimization détecte ton matériel et calcule un score « état actuel ». Il vérifie aussi ce qu'il ne peut pas régler à ta place (XMP/EXPO, fréquence de l'écran, câble branché sur la bonne carte, ReBAR, pilote, BIOS, prérequis anti-cheat) et explique quoi faire.
 2. **Mesures** : clique sur **Mesurer « avant »**. Pour les FPS, ajoute une capture PresentMon en jeu (optionnel).
 3. **Optimisations** : choisis un profil, ajuste les cases, regarde l'**Aperçu des changements**, puis clique sur **Appliquer**.
    - **Sûr** : rien qui puisse casser quoi que ce soit.
@@ -38,7 +38,7 @@ Aucun binaire n'est téléchargé pendant l'exécution. Les seules connexions so
 
 ![Optimisations](docs/captures/tweaks.png)
 
-## Ce que fait ClutchTune
+## Ce que fait TuneOptimization
 
 Le détail complet (≈ 100 lignes avec gain, risque et source) est dans [docs/RECHERCHE-OPTIMISATIONS.md](docs/RECHERCHE-OPTIMISATIONS.md).
 
@@ -54,7 +54,7 @@ Le détail complet (≈ 100 lignes avec gain, risque et source) est dans [docs/R
 | Nettoyage | Temporaires, composants Windows Update (DISM), cache P2P, Assistant de stockage, TRIM | ✅ |
 | Windows Update | Pause 1 à 5 semaines (option), pilotes exclus de Windows Update, pas de redémarrage auto en session. **Jamais coupé** | ✅ / 🟡 |
 
-### Ce que ClutchTune ne touche jamais
+### Ce que TuneOptimization ne touche jamais
 
 - **Sécurité** : Defender, pare-feu, UAC, SmartScreen, TPM, Secure Boot, mitigations Spectre/Meltdown.
 - **Anti-cheats** : FACEIT, Vanguard, EAC, BattlEye…
@@ -70,8 +70,9 @@ Nagle/TcpAckFrequency (CS2 passe en UDP), NetworkThrottlingIndex, SystemResponsi
 - Onglet **Annuler et journal** → **Tout annuler** : chaque élément revient à l'état sauvegardé juste avant sa modification, de la plus récente à la plus ancienne (services, registre, tâches planifiées, réseau, DNS, plan d'alimentation, options de démarrage). Les applis supprimées sont réinstallées depuis le Microsoft Store.
 - **Annulation par catégorie** sur la même page.
 - **Point de restauration système** créé avant chaque application. En dernier recours : `Win+R` → `rstrui`.
-- **Sauvegardes JSON** dans `C:\ProgramData\ClutchTune\Sauvegardes` : une par séance, avec l'état d'origine exact de chaque élément.
-- **Journal détaillé** dans `C:\ProgramData\ClutchTune\Journaux`.
+- **Sauvegardes JSON** dans `C:\ProgramData\TuneOptimization\Sauvegardes` : une par séance, avec l'état d'origine exact de chaque élément.
+- **Journal détaillé** dans `C:\ProgramData\TuneOptimization\Journaux`.
+- L'appli s'appelait **ClutchTune** en v1.0.0. Ses sauvegardes (`C:\ProgramData\ClutchTune`) sont reprises automatiquement au premier lancement : « Tout annuler » les retrouve.
 
 Seul le nettoyage (fichiers temporaires, corbeille, caches, DISM) est non réversible par nature. Il est signalé avant d'appliquer.
 
@@ -79,7 +80,7 @@ Seul le nettoyage (fichiers temporaires, corbeille, caches, DISM) est non réver
 
 - **Système au repos** : RAM utilisée (moyenne sur 10 s), processus, services en cours, programmes au démarrage.
 - **Réseau** : ping, jitter et perte (100 paquets) vers ta box, Cloudflare, Google, Quad9 et les relais Valve en Europe (liste lue en direct sur l'API publique Steam). Un relais qui ne répond pas est marqué « non mesurable », jamais inventé.
-- **FPS (optionnel)** : [PresentMon](https://github.com/GameTechDev/PresentMon/releases), l'outil open source d'Intel. ClutchTune ne le télécharge pas : tu indiques le `.exe`, il lance la capture sur `cs2.exe` (ou un autre jeu) et calcule les FPS moyens, le 1 % low et le 0,1 % low (FPS moyens des 1 % / 0,1 % d'images les plus lentes).
+- **FPS (optionnel)** : [PresentMon](https://github.com/GameTechDev/PresentMon/releases), l'outil open source d'Intel. TuneOptimization ne le télécharge pas : tu indiques le `.exe`, il lance la capture sur `cs2.exe` (ou un autre jeu) et calcule les FPS moyens, le 1 % low et le 0,1 % low (FPS moyens des 1 % / 0,1 % d'images les plus lentes).
 - **Verdict honnête** : un écart plus petit que le bruit de mesure s'affiche « Aucun effet mesurable ».
 
 ## Compiler soi-même
@@ -87,21 +88,21 @@ Seul le nettoyage (fichiers temporaires, corbeille, caches, DISM) est non réver
 Prérequis : Windows 10/11 et le [SDK .NET 10](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.10`).
 
 ```powershell
-.\build.ps1                 # crée dist\ClutchTune.exe
+.\build.ps1                 # crée dist\TuneOptimization.exe
 .\build.ps1 -Detect         # + analyse en lecture seule de ton PC (aucune modification)
 .\build.ps1 -Sandbox        # + autotest complet dans Windows Sandbox
 ```
 
 ## Tests
 
-- **Autotest intégré** (`ClutchTune.exe --selftest <dossier>`), à lancer uniquement dans une machine jetable. Il :
+- **Autotest intégré** (`TuneOptimization.exe --selftest <dossier>`), à lancer uniquement dans une machine jetable. Il :
   - applique un maximum d'optimisations ;
   - annule **tout** ;
   - vérifie que chaque élément est revenu **exactement** à son état d'origine ;
   - teste les mesures, et fait tourner des tests unitaires (références de RAM, familles de GPU, analyse PresentMon, paquets DNS).
 - **GitHub Actions** fait tourner cet autotest à chaque version, dans une VM Windows Server 2025 (même base que Windows 11 24H2). Le rapport est joint à chaque release.
 - **Windows Sandbox** : `.\build.ps1 -Sandbox`. Il faut la virtualisation activée dans le BIOS (VT-x / SVM).
-- **Analyse sans risque** : `ClutchTune.exe --detect <dossier>` écrit un rapport de ce qui serait proposé, sans rien modifier.
+- **Analyse sans risque** : `TuneOptimization.exe --detect <dossier>` écrit un rapport de ce qui serait proposé, sans rien modifier.
 
 ## Publier une version
 
@@ -110,12 +111,12 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Le workflow compile, lance l'autotest et crée la release avec `ClutchTune.exe` et le rapport d'autotest.
+Le workflow compile, lance l'autotest et crée la release avec `TuneOptimization.exe` et le rapport d'autotest.
 
 ## FAQ
 
 **Est-ce que ça peut me faire bannir ?**
-Non. ClutchTune ne touche ni aux jeux, ni à leurs fichiers, ni aux anti-cheats. Les réglages Windows qu'un anti-cheat peut exiger (TPM, Secure Boot, VBS) sont protégés.
+Non. TuneOptimization ne touche ni aux jeux, ni à leurs fichiers, ni aux anti-cheats. Les réglages Windows qu'un anti-cheat peut exiger (TPM, Secure Boot, VBS) sont protégés.
 
 **Pourquoi mon score ne monte pas à 100 ?**
 Une partie du score dépend de réglages que seul toi peux faire : BIOS (XMP, ReBAR), câble, écran, pilote. L'accueil t'explique lesquels.

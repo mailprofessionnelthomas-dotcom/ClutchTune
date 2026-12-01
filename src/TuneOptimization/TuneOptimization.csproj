@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TuneOptimization</RootNamespace>
+    <AssemblyName>TuneOptimization</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>TuneOptimization</Product>
+    <Company>TuneOptimization</Company>
+    <Copyright>TuneOptimization</Copyright>
+    <Description>Optimiseur Windows 11 gaming et réseau, entièrement réversible</Description>
+    <ApplicationIcon>Assets\tuneoptimization.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
+    <!-- Thème Fluent sombre de WPF (ThemeMode) : API marquée expérimentale -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <!-- En Debug, pas d'élévation forcée : permet de lancer l'interface en lecture seule pendant le développement -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <ApplicationManifest>app.debug.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\tuneoptimization.ico" />
+  </ItemGroup>
+
+</Project>

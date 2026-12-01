@@ -1,8 +1,8 @@
-# ClutchTune : recherche des optimisations (étape 1)
+# TuneOptimization : recherche des optimisations (étape 1)
 
 > Date : 2026-12-01. Cible : **n'importe quel PC sous Windows 11** (23H2 → 25H2 et plus), fixe ou portable, CPU Intel/AMD, GPU AMD/NVIDIA/Intel.
 > Le programme **analyse la machine** et ne propose que ce qui la concerne. Un PC réel sert de cas test (section 14).
-> « ClutchTune » est un nom provisoire.
+> Nom de l'application : **TuneOptimization**.
 
 ## Légende
 
@@ -298,7 +298,7 @@ V1 (VBS/HVCI, grisé avec FACEIT/Vanguard) · SV7 (spouleur) · SV8 avec radio B
 
 ## 15. Choix techniques proposés pour l'étape 2
 
-- **Nom** : ClutchTune (provisoire).
+- **Nom** : TuneOptimization.
 - **Techno** : C# / **.NET 10 LTS** (supporté jusqu'à fin 2028), WPF, single-file self-contained **win-x64**, environ 70 Mo, manifest `requireAdministrator`.
 - **Catalogue de tweaks déclaratif** (JSON embarqué) : chaque tweak = conditions (build, édition, matériel détecté) + action + sauvegarde + restauration. Facile à tenir à jour sans réécrire le code.
 - **Sécurité** : point de restauration + sauvegarde JSON avant toute modif, « Tout annuler » et annulation par catégorie, mode aperçu, log fichier.

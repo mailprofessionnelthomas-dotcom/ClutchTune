@@ -27,17 +27,17 @@ jobs:
           $v = if ($env:GITHUB_REF -like 'refs/tags/v*') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '1.0.0' }
           "value=$v" >> $env:GITHUB_OUTPUT
 
-      - name: Publier ClutchTune.exe (un seul fichier)
+      - name: Publier TuneOptimization.exe (un seul fichier)
         shell: pwsh
         run: |
-          dotnet publish src/ClutchTune/ClutchTune.csproj -c Release -r win-x64 -o dist -p:Version=${{ steps.version.outputs.value }}
-          Get-ChildItem dist -Exclude ClutchTune.exe | Remove-Item -Recurse -Force
-          "{0:0.0} Mo" -f ((Get-Item dist/ClutchTune.exe).Length / 1MB)
+          dotnet publish src/TuneOptimization/TuneOptimization.csproj -c Release -r win-x64 -o dist -p:Version=${{ steps.version.outputs.value }}
+          Get-ChildItem dist -Exclude TuneOptimization.exe | Remove-Item -Recurse -Force
+          "{0:0.0} Mo" -f ((Get-Item dist/TuneOptimization.exe).Length / 1MB)
 
       - name: Autotest dans la VM Windows (applique tout, annule tout, vérifie le retour à l'origine)
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath dist/ClutchTune.exe -ArgumentList '--selftest', "$PWD\autotest", '--ci' -Wait -PassThru
+          $p = Start-Process -FilePath dist/TuneOptimization.exe -ArgumentList '--selftest', "$PWD\autotest", '--ci' -Wait -PassThru
           Get-Content autotest/rapport.txt -Encoding UTF8
           if ($p.ExitCode -ne 0) { Write-Error "Autotest en échec (code $($p.ExitCode))"; exit 1 }
 
@@ -45,9 +45,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ClutchTune-${{ steps.version.outputs.value }}
+          name: TuneOptimization-${{ steps.version.outputs.value }}
           path: |
-            dist/ClutchTune.exe
+            dist/TuneOptimization.exe
             autotest/rapport.txt
             autotest/session.json
             autotest/detection.json
@@ -60,5 +60,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           Copy-Item autotest/rapport.txt dist/rapport-autotest.txt
-          gh release create $env:GITHUB_REF_NAME dist/ClutchTune.exe dist/rapport-autotest.txt `
-            --title "ClutchTune $env:GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md
+          gh release create $env:GITHUB_REF_NAME dist/TuneOptimization.exe dist/rapport-autotest.txt `
+            --title "TuneOptimization $env:GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md

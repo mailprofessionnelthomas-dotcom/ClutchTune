@@ -1,6 +1,8 @@
-## ClutchTune — optimiseur Windows 11 gaming et réseau
+## TuneOptimization — optimiseur Windows 11 gaming et réseau
 
-Télécharge **ClutchTune.exe** ci-dessous, lance-le et accepte la demande d'administrateur. Rien à installer.
+Télécharge **TuneOptimization.exe** ci-dessous, lance-le et accepte la demande d'administrateur. Rien à installer.
+
+**Nouveau nom** : l'appli s'appelait ClutchTune en v1.0.0. Les sauvegardes faites avec ClutchTune sont reprises automatiquement, donc « Tout annuler » marche toujours.
 
 - Analyse ton PC (CPU, GPU, RAM et XMP, écrans, SSD/HDD, réseau, anti-cheats) et ne propose que ce qui le concerne.
 - Profils Sûr / Gaming / Agressif / Perso, aperçu de chaque changement avant d'appliquer.

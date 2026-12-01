@@ -1,4 +1,4 @@
-"""Génère src/ClutchTune/Assets/clutchtune.ico (viseur rouge sur fond sombre), sans dépendance externe.
+"""Génère src/TuneOptimization/Assets/tuneoptimization.ico (viseur rouge sur fond sombre), sans dépendance externe.
 
 Usage : python tools/make_icon.py
 """
@@ -9,7 +9,7 @@ from pathlib import Path
 
 BG = (17, 21, 28)
 RED = (255, 59, 78)
-OUT = Path(__file__).resolve().parent.parent / "src" / "ClutchTune" / "Assets" / "clutchtune.ico"
+OUT = Path(__file__).resolve().parent.parent / "src" / "TuneOptimization" / "Assets" / "tuneoptimization.ico"
 
 
 def coverage(x: float, y: float, size: int) -> tuple[float, float]:
