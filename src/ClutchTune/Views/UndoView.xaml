@@ -1,0 +1,87 @@
+<UserControl x:Class="ClutchTune.Views.UndoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,26,32,32">
+            <TextBlock Text="Annuler et journal" Style="{StaticResource H1}" />
+            <TextBlock Text="{Binding Summary}" Style="{StaticResource Muted}" Margin="0,4,0,16" />
+
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource AccentButton}" Content="Tout annuler" Command="{Binding UndoAllCommand}" VerticalAlignment="Center" />
+                    <StackPanel>
+                        <TextBlock Text="Tout annuler" Style="{StaticResource H2}" />
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,4,12,0"
+                                   Text="Remet exactement l'état sauvegardé avant chaque modification, de la plus récente à la plus ancienne : services, registre, tâches planifiées, réseau, plan d'alimentation, applis (réinstallées depuis le Store). En dernier recours, le point de restauration système créé avant l'application est aussi disponible (Win+R → rstrui)." />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Annuler une seule catégorie" Style="{StaticResource H2}" />
+                    <TextBlock Text="Aucune modification active." Style="{StaticResource Muted}" Margin="0,6,0,0"
+                               Visibility="{Binding HasCategories, Converter={StaticResource InverseBoolToVis}}" />
+                    <ItemsControl ItemsSource="{Binding Categories}" Margin="0,8,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,4">
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Annuler" Padding="14,6" Command="{Binding UndoCommand}" />
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Label}" Style="{StaticResource Body}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding CountText}" Style="{StaticResource Muted}" Margin="12,0,0,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Ouvrir le dossier" Command="{Binding OpenBackupsCommand}" />
+                        <StackPanel>
+                            <TextBlock Text="Sauvegardes" Style="{StaticResource H2}" />
+                            <TextBlock Text="{Binding BackupsPath}" Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding Sessions}" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="200" />
+                                        <ColumnDefinition Width="140" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="220" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Date}" Style="{StaticResource Body}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Profile}" Style="{StaticResource Body}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Changes}" Style="{StaticResource Muted}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding RestorePoint}" Style="{StaticResource Muted}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Style="{StaticResource GhostButton}" Content="Actualiser" Command="{Binding RefreshCommand}" Margin="0,0,8,0" />
+                            <Button Style="{StaticResource GhostButton}" Content="Ouvrir le fichier journal" Command="{Binding OpenLogCommand}" />
+                        </StackPanel>
+                        <TextBlock Text="Journal détaillé" Style="{StaticResource H2}" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <TextBox Text="{Binding LogText, Mode=OneWay}" IsReadOnly="True" Height="320" Margin="0,12,0,0"
+                             FontFamily="Cascadia Mono, Consolas" FontSize="12" TextWrapping="NoWrap"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

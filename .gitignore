@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+autotest*/
+captures/
+.vs/
+*.user
+*.suo

@@ -1,0 +1,64 @@
+name: Build, autotest et release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Numéro de version
+        id: version
+        shell: pwsh
+        run: |
+          $v = if ($env:GITHUB_REF -like 'refs/tags/v*') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '1.0.0' }
+          "value=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Publier ClutchTune.exe (un seul fichier)
+        shell: pwsh
+        run: |
+          dotnet publish src/ClutchTune/ClutchTune.csproj -c Release -r win-x64 -o dist -p:Version=${{ steps.version.outputs.value }}
+          Get-ChildItem dist -Exclude ClutchTune.exe | Remove-Item -Recurse -Force
+          "{0:0.0} Mo" -f ((Get-Item dist/ClutchTune.exe).Length / 1MB)
+
+      - name: Autotest dans la VM Windows (applique tout, annule tout, vérifie le retour à l'origine)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist/ClutchTune.exe -ArgumentList '--selftest', "$PWD\autotest", '--ci' -Wait -PassThru
+          Get-Content autotest/rapport.txt -Encoding UTF8
+          if ($p.ExitCode -ne 0) { Write-Error "Autotest en échec (code $($p.ExitCode))"; exit 1 }
+
+      - name: Artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClutchTune-${{ steps.version.outputs.value }}
+          path: |
+            dist/ClutchTune.exe
+            autotest/rapport.txt
+            autotest/session.json
+            autotest/detection.json
+            autotest/donnees/Journaux/*.log
+
+      - name: Release GitHub
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          Copy-Item autotest/rapport.txt dist/rapport-autotest.txt
+          gh release create $env:GITHUB_REF_NAME dist/ClutchTune.exe dist/rapport-autotest.txt `
+            --title "ClutchTune $env:GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md
